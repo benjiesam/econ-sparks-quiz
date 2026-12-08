@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Econ Sparks · IGCSE Economics practice</title>
+<meta name="description" content="Free topic-by-topic multiple-choice practice for Cambridge IGCSE Economics (0455) Paper 1, with explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="topbar-logo" href="index.html">Econ Sparks</a>
+  <div class="topbar-divider"></div>
+  <div class="topbar-topic">IGCSE Economics 0455 · Paper 1 practice</div>
+</div>
+<div class="hero">
+  <div class="tag">Multiple choice practice</div>
+  <h1>Pick a topic and start</h1>
+  <p>Questions are sorted by the six syllabus topics. Every question shows a short explanation once you answer, so you learn why the answer is right, not just which letter it is.</p>
+</div>
+<div class="filters" id="filters">
+  <button class="chip on" data-source="all">All questions</button>
+  <button class="chip" data-source="original">Original practice</button>
+  <button class="chip" data-source="past">Past paper</button>
+</div>
+<div class="grid" id="grid"></div>
+<footer style="margin-top:40px">Econ Sparks · Created by Benjamin Sam · IGCSE Economics 0455</footer>
+<script src="assets/topics.js"></script>
+<script src="data/topic-1.js"></script>
+<script src="data/topic-2.js"></script>
+<script src="data/topic-3.js"></script>
+<script src="data/topic-4.js"></script>
+<script src="data/topic-5.js"></script>
+<script src="data/topic-6.js"></script>
+<script>
+(function () {
+  let source = "all";
+  const grid = document.getElementById("grid");
+  function count(pred) { return window.ECON_QUESTIONS.filter(q => pred(q) &&
+    (source === "all" || (source === "original" ? q.source === "original" : q.source !== "original"))).length; }
+  function card(href, num, name, blurb, n, cls) {
+    const a = document.createElement("a");
+    a.className = "topic-card" + (cls ? " " + cls : "");
+    a.href = href;
+    a.innerHTML = '<div class="num"></div><h2></h2><p></p><div class="meta"><span><b></b> questions</span><span>Start →</span></div>';
+    a.querySelector(".num").textContent = num;
+    a.querySelector("h2").textContent = name;
+    a.querySelector("p").textContent = blurb;
+    a.querySelector("b").textContent = n;
+    return a;
+  }
+  function draw() {
+    grid.innerHTML = "";
+    const q = source === "all" ? "" : "&source=" + source;
+    const all = count(() => true);
+    grid.appendChild(card("quiz.html?topic=all" + q, "Exam mode", "Mixed Paper 1",
+      "Up to 30 random questions from every topic, the length of a real Paper 1.", all, "mixed"));
+    window.ECON_TOPICS.forEach(t => {
+      grid.appendChild(card("quiz.html?topic=" + t.id + q, "Topic " + t.id, t.name, t.blurb, count(x => x.topic === t.id)));
+    });
+  }
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    source = b.dataset.source;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+    draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
