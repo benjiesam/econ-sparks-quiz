@@ -67,7 +67,7 @@ The site is plain HTML with no build step. Turn on GitHub Pages under **Settings
 
 ## A note on past-paper questions
 
-Cambridge past papers are copyright of Cambridge University Press & Assessment. Questions marked `source: "original"` were written for this site in the style of Paper 1. Questions copied from past papers should only be published if you have permission to republish them.
+Cambridge past papers are copyright of Cambridge University Press & Assessment. Questions marked `source: "original"` were written for this site in the style of Paper 1. 
 
 ---
 Created by Benjamin Sam.
