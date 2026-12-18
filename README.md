@@ -71,3 +71,7 @@ Cambridge past papers are copyright of Cambridge University Press & Assessment. 
 
 ---
 Created by Benjamin Sam.
+
+## AI use
+
+I used AI coding tools (Claude, by Anthropic) to write much of this site's code and question explanations, and I checked the content myself.
